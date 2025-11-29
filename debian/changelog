@@ -1,3 +1,58 @@
+aic8800 (4.0+git20241119.06da8476-1) noble; urgency=medium
+
+  [ ZHANG Yuntian ]
+  * feat: update to aic8800d_linux_sdk_V4.0_2024_1119_06da8476
+  * chore: adapt patches to the latest AIC release
+  * fix: auto detect Allwinner kernel
+  * chore: clean up old build infra
+
+  [ amazingfate ]
+  * workflow: trigger check_linked_issue when pr is edited
+  * fix build for linux 6.16
+
+  [ Jiali Chen ]
+  * fix: add fix-usb-build.patch
+
+ -- "Radxa Computer Co., Ltd" <dev@radxa.com>  Mon, 07 Jul 2025 07:07:30 +0000
+
+aic8800 (3.0+git20240327.3561b08f-7) noble; urgency=medium
+
+  [ admin ]
+  * fix aic_btusb.c implicit declaration compat_ptr
+
+ -- "Radxa Computer Co., Ltd" <dev@radxa.com>  Mon, 09 Jun 2025 03:10:02 +0000
+
+aic8800 (3.0+git20240327.3561b08f-6) noble; urgency=medium
+
+  [ amazingfate ]
+  * fix cfg80211 api change with REGULATORY_IGNORE_STALE_KICKOFF for 6.1 kernel
+  * fix build for 6.15
+  * fix build with gcc14
+
+ -- "Radxa Computer Co., Ltd" <dev@radxa.com>  Thu, 22 May 2025 09:31:38 +0000
+
+aic8800 (3.0+git20240327.3561b08f-5) noble; urgency=medium
+
+  [ amazingfate ]
+  * fix build for kernel after 6.1.107
+
+ -- "Radxa Computer Co., Ltd" <dev@radxa.com>  Mon, 21 Apr 2025 02:04:44 +0000
+
+aic8800 (3.0+git20240327.3561b08f-4) noble; urgency=medium
+
+  [ amazingfate ]
+  * really fix build for kernel 6.12
+  * really fix build for kernel 6.13
+
+ -- "Radxa Computer Co., Ltd" <dev@radxa.com>  Mon, 10 Mar 2025 02:41:55 +0000
+
+aic8800 (3.0+git20240327.3561b08f-3) noble; urgency=medium
+
+  [ Mingcong Bai ]
+  * feat: fix build for kernels 6.12, 6.13
+
+ -- "Radxa Computer Co., Ltd" <dev@radxa.com>  Wed, 05 Feb 2025 11:09:10 +0000
+
 aic8800 (3.0+git20240327.3561b08f-2) jammy; urgency=medium
 
   [ CodeChenL ]

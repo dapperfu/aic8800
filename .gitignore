@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Prerequisites
 *.d
 
@@ -117,3 +118,26 @@ drivers/aic8800/aic8800_fdrv/*.mod
 drivers/aic8800/aic_load_fw/*.cmd
 drivers/aic8800/aic_load_fw/*.mod
 >>>>>>> tyz80000/main
+=======
+# Devenv
+/.devenv*
+/devenv.local.nix
+
+# direnv
+/.direnv
+
+# pre-commit
+/.pre-commit-config.yaml
+
+# Local VS Code configuration
+/.vscode*
+
+# Kernel build artifacts
+/*.deb
+/*.buildinfo
+/*.changes
+/.pc
+
+# Output folder
+/out
+>>>>>>> bingo125/main

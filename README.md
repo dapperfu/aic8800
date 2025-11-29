@@ -15,7 +15,7 @@ Before starting, ensure that you have the necessary dependencies:
 First, clone the **AIC8800-DKMS** repository from GitHub to your local machine:
 
 ```bash
-git clone https://github.com/jeremyb31/aic8800
+git clone https://github.com/geniuskidkanyi/aic8800
 ```
 
 Navigate to the downloaded directory:
@@ -29,10 +29,10 @@ cd aic8800
 Next, copy the source code to the `/usr/src/` directory so that DKMS can track and manage the module:
 
 ```bash
-sudo cp -r src /usr/src/aic8800-1.0.6
+sudo cp -r src /usr/src/aic8800-1.0.5
 ```
 
-The `1.0.6` reflects the version number of the module. Ensure this is correct.
+The `1.0.5` reflects the version number of the module. Ensure this is correct.
 
 ### 3. Copy Firmware Blobs
 
@@ -47,7 +47,7 @@ sudo cp -r blobs/* /usr/lib/firmware/
 Now that the files are in place, use DKMS to install the module:
 
 ```bash
-dkms install aic8800/1.0.6
+dkms install aic8800/1.0.5
 ```
 
 This command will add the AIC8800 module to DKMS, allowing it to automatically manage it during kernel upgrades.
@@ -89,3 +89,68 @@ sudo reboot
 ```
 
 This will ensure that the AIC8800 Wi-Fi driver is fully integrated and working as expected after the restart.
+
+## Alternative Installation Method (Direct Make - Debian/Ubuntu)
+
+For Debian 12 (Bookworm) and similar distributions, you can also use the direct make method:
+
+**Note:** This repository was forked from https://github.com/lynxlikenation/aic8800 and has been confirmed working with an aic8800 device (AX300 Wi-Fi 6 USB Adapter - BL-WN300AX - LB-LINK) on Debian 12 (Bookworm) GNU/Linux firmware 6.1.0-28-amd64.
+
+#### Install steps:
+
+1. Update system:
+   ```bash
+   sudo apt upgrade
+   ```
+
+2. Install dependencies:
+   ```bash
+   sudo apt install git make dpkg-dev linux-headers-$(uname -r)
+   ```
+
+3. Clone repository:
+   ```bash
+   git clone https://github.com/geniuskidkanyi/aic8800.git
+   ```
+
+4. Navigate to driver directory:
+   ```bash
+   cd ./aic8800/src
+   ```
+
+5. Build the driver:
+   ```bash
+   make
+   ```
+
+6. Install the driver:
+   ```bash
+   sudo make install
+   ```
+
+7. Load the driver:
+   ```bash
+   sudo modprobe aic8800_fdrv
+   ```
+
+8. Verification and optional steps:
+   ```bash
+   # Verify driver is loaded
+   lsmod | grep aic8800_fdrv
+   
+   # Enable WiFi radio (if needed)
+   sudo nmcli radio wifi on
+   
+   # Restart networking (if needed)
+   sudo systemctl restart networking
+   
+   # Check network interfaces
+   ip link
+   
+   # Reboot if necessary
+   sudo reboot
+   ```
+
+## License and Warranty
+
+No warranties/licenses other than original source. Use at your own risk.

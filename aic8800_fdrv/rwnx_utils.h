@@ -1,4 +1,3 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
 /**
  * rwnx_ipc_utils.h
  *
@@ -15,6 +14,7 @@
 
 #include "lmac_msg.h"
 #include "aicwf_debug.h"
+
 
 #if 0
 #ifdef CONFIG_RWNX_DBG

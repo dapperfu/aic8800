@@ -245,6 +245,10 @@ int aicwf_process_rxframes(struct aicwf_rx_priv *rx_priv)
             }
         }
 
+<<<<<<< HEAD
+=======
+		dev_kfree_skb(skb_inblock);
+>>>>>>> tyz80000/main
         dev_kfree_skb(skb);
         atomic_dec(&rx_priv->rx_cnt);
     }

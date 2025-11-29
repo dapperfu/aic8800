@@ -42,10 +42,15 @@
 #endif
 
 #if LINUX_VERSION_CODE > KERNEL_VERSION(5, 15, 60)
+<<<<<<< HEAD
 #ifndef IEEE80211_MAX_AMPDU_BUF 
 #define IEEE80211_MAX_AMPDU_BUF IEEE80211_MAX_AMPDU_BUF_HE
 #endif
 #endif
+=======
+#define IEEE80211_MAX_AMPDU_BUF IEEE80211_MAX_AMPDU_BUF_HE
+#endif
+>>>>>>> tyz80000/main
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 19, 0)
 #define IEEE80211_RADIOTAP_HE 23
@@ -246,11 +251,17 @@ enum ieee80211_radiotap_he_mu_bits {
 #define REGULATORY_IGNORE_STALE_KICKOFF 0
 #else
 #define STA_TDLS_INITIATOR(sta) sta->tdls_initiator
+<<<<<<< HEAD
 
 #ifndef REGULATORY_IGNORE_STALE_KICKOFF
 #define REGULATORY_IGNORE_STALE_KICKOFF 0
 #endif
 
+=======
+#ifndef REGULATORY_IGNORE_STALE_KICKOFF
+#define REGULATORY_IGNORE_STALE_KICKOFF 0
+#endif
+>>>>>>> tyz80000/main
 #endif
 
 

@@ -13,6 +13,7 @@
 
 #include "rwnx_defs.h"
 
+<<<<<<< HEAD
 typedef struct _android_wifi_priv_cmd {
     char *buf;
     int used_len;
@@ -27,6 +28,8 @@ typedef struct _compat_android_wifi_priv_cmd {
 } compat_android_wifi_priv_cmd;
 #endif /* CONFIG_COMPAT */
 
+=======
+>>>>>>> tyz80000/main
 int rwnx_cfg80211_init(struct rwnx_plat *rwnx_plat, void **platform_data);
 void rwnx_cfg80211_deinit(struct rwnx_hw *rwnx_hw);
 extern int testmode;
@@ -34,5 +37,10 @@ extern u8 chip_id;
 extern u8 chip_sub_id;
 extern u8 chip_mcu_id;
 
+<<<<<<< HEAD
+=======
+#define CHIP_ID_H_MASK  0xC0
+#define IS_CHIP_ID_H()  ((chip_id & CHIP_ID_H_MASK) == CHIP_ID_H_MASK)
+>>>>>>> tyz80000/main
 
 #endif /* _RWNX_MAIN_H_ */

@@ -202,7 +202,13 @@ static int cmd_mgr_queue(struct rwnx_cmd_mgr *cmd_mgr, struct rwnx_cmd *cmd)
 
 		kfree(cmd->a2e_msg);
     } else {
+<<<<<<< HEAD
 		WAKE_CMD_WORK(cmd_mgr);
+=======
+        if(cmd_mgr->queue_sz <= 1){
+		    WAKE_CMD_WORK(cmd_mgr);
+        }
+>>>>>>> tyz80000/main
 		return 0;
 	}
 
@@ -228,7 +234,11 @@ static int cmd_mgr_queue(struct rwnx_cmd_mgr *cmd_mgr, struct rwnx_cmd *cmd)
 
             cmd_dump(cmd);
             spin_lock_bh(&cmd_mgr->lock);
+<<<<<<< HEAD
             //AIDEN workaround 
+=======
+            
+>>>>>>> tyz80000/main
             cmd_mgr->state = RWNX_CMD_MGR_STATE_CRASHED;
             if (!(cmd->flags & RWNX_CMD_FLAG_DONE)) {
                 cmd->result = -ETIMEDOUT;
@@ -489,12 +499,23 @@ void rwnx_cmd_mgr_init(struct rwnx_cmd_mgr *cmd_mgr)
 
 void rwnx_cmd_mgr_deinit(struct rwnx_cmd_mgr *cmd_mgr)
 {
+<<<<<<< HEAD
     cmd_mgr->print(cmd_mgr);
     cmd_mgr->drain(cmd_mgr);
     cmd_mgr->print(cmd_mgr);
     flush_workqueue(cmd_mgr->cmd_wq);
     destroy_workqueue(cmd_mgr->cmd_wq);
     memset(cmd_mgr, 0, sizeof(*cmd_mgr));
+=======
+    if(cmd_mgr->print && cmd_mgr->drain){
+        cmd_mgr->print(cmd_mgr);
+        cmd_mgr->drain(cmd_mgr);
+        cmd_mgr->print(cmd_mgr);
+        flush_workqueue(cmd_mgr->cmd_wq);
+        destroy_workqueue(cmd_mgr->cmd_wq);
+        memset(cmd_mgr, 0, sizeof(*cmd_mgr));
+    }
+>>>>>>> tyz80000/main
 }
 
 

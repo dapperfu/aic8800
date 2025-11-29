@@ -10,7 +10,11 @@ Minor_version=`uname -r |awk -F'.' '{print $2}'`
 
 echo "Authentication requested [root] for setup:"
 if [ "`uname -r |grep fc`" == " " ]; then
+<<<<<<< HEAD
 	sudo su -c "cp -rf ./fw/aic8800DC /lib/firmware/"; Error=$?
+=======
+	sudo su -c "cp -rf ./fw/aic8800D80 /lib/firmware/"; Error=$?
+>>>>>>> tyz80000/main
 	sudo su -c "cp ./tools/aic.rules /etc/udev/rules.d"; Error=$?
     sudo su -c "udevadm trigger"; Error=$?
 	sudo su -c "udevadm control --reload"; Error=$?
@@ -18,7 +22,11 @@ if [ "`uname -r |grep fc`" == " " ]; then
 		sudo su -c "eject /dev/aicudisk"; Error=$?
 	fi
 else
+<<<<<<< HEAD
 	su -c "cp -rf ./fw/aic8800DC /lib/firmware/"; Error=$?
+=======
+	su -c "cp -rf ./fw/aic8800D80 /lib/firmware/"; Error=$?
+>>>>>>> tyz80000/main
 	su -c "cp ./tools/aic.rules /etc/udev/rules.d"; Error=$?
     su -c "udevadm trigger"; Error=$?
 	su -c "udevadm control --reload"; Error=$?

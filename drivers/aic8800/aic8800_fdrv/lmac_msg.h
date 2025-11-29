@@ -388,6 +388,23 @@ enum mm_msg_tag
     MM_GET_FW_VERSION_REQ,
     MM_GET_FW_VERSION_CFM,
 
+<<<<<<< HEAD
+=======
+    MM_SET_RESUME_RESTORE_REQ,
+    MM_SET_RESUME_RESTORE_CFM,
+
+    MM_GET_WIFI_DISABLE_REQ,
+    MM_GET_WIFI_DISABLE_CFM,
+
+    MM_CFG_RSSI_CFM,
+
+    MM_SET_VENDOR_SWCONFIG_REQ,
+    MM_SET_VENDOR_SWCONFIG_CFM,
+
+    MM_SET_TXPWR_LVL_ADJ_REQ,
+    MM_SET_TXPWR_LVL_ADJ_CFM,
+
+>>>>>>> tyz80000/main
     /// MAX number of messages
     MM_MAX,
 };
@@ -1215,6 +1232,10 @@ struct mm_set_agg_disable_req
 {
     u8_l disable;
     u8_l staidx;
+<<<<<<< HEAD
+=======
+    u8_l disable_rx;
+>>>>>>> tyz80000/main
 };
 
 struct mm_set_coex_req
@@ -1314,14 +1335,47 @@ typedef struct
     s8_l pwrlvl_11ax_2g4[12];
 } txpwr_lvl_conf_v2_t;
 
+<<<<<<< HEAD
+=======
+typedef struct
+{
+    u8_l enable;
+    s8_l pwrlvl_11b_11ag_2g4[12];
+    s8_l pwrlvl_11n_11ac_2g4[10];
+    s8_l pwrlvl_11ax_2g4[12];
+    s8_l pwrlvl_11a_5g[12];
+    s8_l pwrlvl_11n_11ac_5g[10];
+    s8_l pwrlvl_11ax_5g[12];
+} txpwr_lvl_conf_v3_t;
+
+typedef struct
+{
+    u8_l enable;
+    s8_l pwrlvl_adj_tbl_2g4[3];
+    s8_l pwrlvl_adj_tbl_5g[6];
+} txpwr_lvl_adj_conf_t;
+
+>>>>>>> tyz80000/main
 struct mm_set_txpwr_lvl_req
 {
   union {
     txpwr_lvl_conf_t txpwr_lvl;
     txpwr_lvl_conf_v2_t txpwr_lvl_v2;
+<<<<<<< HEAD
   };
 };
 
+=======
+    txpwr_lvl_conf_v3_t txpwr_lvl_v3;
+  };
+};
+
+struct mm_set_txpwr_lvl_adj_req
+{
+    txpwr_lvl_adj_conf_t txpwr_lvl_adj;
+};
+
+>>>>>>> tyz80000/main
 typedef struct
 {
     u8_l loss_enable;
@@ -1360,9 +1414,48 @@ typedef struct
     int8_t chan_142_165;
 } txpwr_ofst_conf_t;
 
+<<<<<<< HEAD
 struct mm_set_txpwr_ofst_req
 {
     txpwr_ofst_conf_t txpwr_ofst;
+=======
+/*
+ * pwrofst2x_tbl_2g4[3][3]:
+ * +---------------+----------+----------+----------+
+ * | RateTyp\ChGrp |  CH_1_4  |  CH_5_9  | CH_10_13 |
+ * +---------------+----------+----------+----------+
+ * | DSSS          |  [0][0]  |  [0][1]  |  [0][2]  |
+ * +---------------+----------+----------+----------+
+ * | OFDM_HIGHRATE |  [1][0]  |  [1][1]  |  [1][2]  |
+ * +---------------+----------+----------+----------+
+ * | OFDM_LOWRATE  |  [2][0]  |  [2][1]  |  [2][2]  |
+ * +---------------+----------+----------+----------+
+ * pwrofst2x_tbl_5g[3][6]:
+ * +---------------+--------------+--------------+----------------+----------------+----------------+----------------+
+ * | RateTyp\ChGrp | CH_42(36~50) | CH_58(51~64) | CH_106(98~114) | CH_122(115~130)| CH_138(131~146)| CH_155(147~166)|
+ * +---------------+--------------+--------------+----------------+----------------+----------------+----------------+
+ * | OFDM_LOWRATE  |    [0][0]    |    [0][1]    |     [0][2]     |     [0][3]     |     [0][4]     |     [0][5]     |
+ * +---------------+--------------+--------------+----------------+----------------+----------------+----------------+
+ * | OFDM_HIGHRATE |    [1][0]    |    [1][1]    |     [1][2]     |     [1][3]     |     [1][4]     |     [1][5]     |
+ * +---------------+--------------+--------------+----------------+----------------+----------------+----------------+
+ * | OFDM_MIDRATE  |    [2][0]    |    [2][1]    |     [2][2]     |     [2][3]     |     [2][4]     |     [2][5]     |
+ * +---------------+--------------+--------------+----------------+----------------+----------------+----------------+
+ */
+
+typedef struct
+{
+    int8_t enable;
+    int8_t pwrofst2x_tbl_2g4[3][3];
+    int8_t pwrofst2x_tbl_5g[3][6];
+} txpwr_ofst2x_conf_t;
+
+struct mm_set_txpwr_ofst_req
+{
+  union {
+    txpwr_ofst_conf_t txpwr_ofst;
+    txpwr_ofst2x_conf_t txpwr_ofst2x;
+  };
+>>>>>>> tyz80000/main
 };
 
 typedef struct
@@ -1631,6 +1724,11 @@ struct scanu_start_req
     u8_l ssid_cnt;
     /// no CCK - For P2P frames not being sent at CCK rate in 2GHz band.
     bool no_cck;
+<<<<<<< HEAD
+=======
+    /// Scan duration, in us
+    u32_l duration;
+>>>>>>> tyz80000/main
 };
 
 struct scanu_vendor_ie_req
@@ -1899,6 +1997,20 @@ enum vendor_hwconfig_tag{
 	CHANNEL_ACCESS_REQ,
 	MAC_TIMESCALE_REQ,
 	CCA_THRESHOLD_REQ,
+<<<<<<< HEAD
+=======
+	BWMODE_REQ,
+	CHIP_TEMP_GET_REQ,
+	AP_PS_LEVEL_SET_REQ,
+	CUSTOMIZED_FREQ_REQ,
+	WAKEUP_INFO_REQ,
+};
+
+enum {
+    BWMODE20M = 0,
+    BWMODE10M,
+    BWMODE5M,
+>>>>>>> tyz80000/main
 };
 
 struct mm_set_acs_txop_req
@@ -1919,6 +2031,11 @@ struct mm_set_channel_access_req
 	u8_l  rts_en;
 	u8_l  long_nav_en;
 	u8_l  cfe_en;
+<<<<<<< HEAD
+=======
+	u8_l  rc_retry_cnt[3];
+	s8_l ccademod_th;
+>>>>>>> tyz80000/main
 };
 
 struct mm_set_mac_timescale_req
@@ -1943,6 +2060,41 @@ struct mm_set_cca_threshold_req
 
 };
 
+<<<<<<< HEAD
+=======
+struct mm_set_bwmode_req
+{
+    u32_l hwconfig_id;
+    u8_l bwmode;
+};
+
+struct mm_get_chip_temp_req
+{
+    u32_l hwconfig_id;
+};
+
+struct mm_get_chip_temp_cfm
+{
+    /// Temp degree val
+    s8_l degree;
+};
+
+struct mm_set_vendor_hwconfig_cfm
+{
+    u32_l hwconfig_id;
+    union {
+        struct mm_get_chip_temp_cfm chip_temp_cfm;
+    };
+};
+
+struct mm_set_customized_freq_req
+{
+	u32_l hwconfig_id;
+	u16_l raw_freq[4];
+	u16_l map_freq[4];
+};
+
+>>>>>>> tyz80000/main
 struct mm_set_txop_req
 {
 	u16_l txop_bk;
@@ -1966,6 +2118,108 @@ struct mm_get_fw_version_cfm
     u8_l fw_version[63];
 };
 
+<<<<<<< HEAD
+=======
+struct mm_get_wifi_disable_cfm
+{
+    u8_l wifi_disable;
+};
+
+enum vendor_swconfig_tag
+{
+    BCN_CFG_REQ = 0,
+    TEMP_COMP_SET_REQ,
+    TEMP_COMP_GET_REQ,
+    EXT_FLAGS_SET_REQ,
+    EXT_FLAGS_GET_REQ,
+    EXT_FLAGS_MASK_SET_REQ,
+};
+
+struct mm_set_bcn_cfg_req
+{
+    /// Ignore or not bcn tim bcmc bit
+    bool_l tim_bcmc_ignored_enable;
+};
+
+struct mm_set_bcn_cfg_cfm
+{
+    /// Request status
+    bool_l tim_bcmc_ignored_status;
+};
+
+struct mm_set_temp_comp_req
+{
+    /// Enable or not temp comp
+    u8_l enable;
+    u8_l reserved[3];
+    u32_l tmr_period_ms;
+};
+
+struct mm_set_temp_comp_cfm
+{
+    /// Request status
+    u8_l status;
+};
+
+struct mm_get_temp_comp_cfm
+{
+    /// Request status
+    u8_l status;
+    /// Temp degree val
+    s8_l degree;
+};
+
+struct mm_set_ext_flags_req
+{
+    u32_l user_flags;
+};
+
+struct mm_set_ext_flags_cfm
+{
+    u32_l user_flags;
+};
+
+struct mm_get_ext_flags_cfm
+{
+    u32_l user_flags;
+};
+
+struct mm_mask_set_ext_flags_req
+{
+    u32_l user_flags_mask;
+    u32_l user_flags_val;
+};
+
+struct mm_mask_set_ext_flags_cfm
+{
+    u32_l user_flags;
+};
+
+struct mm_set_vendor_swconfig_req
+{
+    u32_l swconfig_id;
+    union {
+        struct mm_set_bcn_cfg_req bcn_cfg_req;
+        struct mm_set_temp_comp_req temp_comp_set_req;
+        struct mm_set_ext_flags_req ext_flags_set_req;
+        struct mm_mask_set_ext_flags_req ext_flags_mask_set_req;
+    };
+};
+
+struct mm_set_vendor_swconfig_cfm
+{
+    u32_l swconfig_id;
+    union {
+        struct mm_set_bcn_cfg_cfm bcn_cfg_cfm;
+        struct mm_set_temp_comp_cfm temp_comp_set_cfm;
+        struct mm_get_temp_comp_cfm temp_comp_get_cfm;
+        struct mm_set_ext_flags_cfm ext_flags_set_cfm;
+        struct mm_get_ext_flags_cfm ext_flags_get_cfm;
+        struct mm_mask_set_ext_flags_cfm ext_flags_mask_set_cfm;
+    };
+};
+
+>>>>>>> tyz80000/main
 /// Structure containing the parameters of the @ref ME_RC_STATS_REQ message.
 struct me_rc_stats_req
 {
@@ -2099,6 +2353,19 @@ enum sm_msg_tag
     SM_EXTERNAL_AUTH_REQUIRED_IND,
     /// Response to external authentication request
     SM_EXTERNAL_AUTH_REQUIRED_RSP,
+<<<<<<< HEAD
+=======
+    /// Request to update assoc elements after FT over the air authentication
+    SM_FT_AUTH_IND,
+    /// Response to FT authentication with updated assoc elements
+    SM_FT_AUTH_RSP,
+
+    SM_RSP_TIMEOUT_IND,
+
+    SM_COEX_TS_TIMEOUT_IND,
+
+    SM_EXTERNAL_AUTH_REQUIRED_RSP_CFM,
+>>>>>>> tyz80000/main
 
     /// MAX number of messages
     SM_MAX,
@@ -2207,6 +2474,10 @@ struct sm_disconnect_ind
     u8_l vif_idx;
     /// FT over DS is ongoing
     bool_l ft_over_ds;
+<<<<<<< HEAD
+=======
+    u8_l reassoc;
+>>>>>>> tyz80000/main
 };
 
 /// Structure containing the parameters of the @ref SM_EXTERNAL_AUTH_REQUIRED_IND
@@ -2709,6 +2980,23 @@ enum dbg_msg_tag
     DBG_GPIO_INIT_REQ,
     DBG_GPIO_INIT_CFM,
 
+<<<<<<< HEAD
+=======
+    /// EF usrdata read request
+    DBG_EF_USRDATA_READ_REQ,
+    /// EF usrdata read confirm
+    DBG_EF_USRDATA_READ_CFM,
+    /// Memory block read request
+    DBG_MEM_BLOCK_READ_REQ,
+    /// Memory block read confirm
+    DBG_MEM_BLOCK_READ_CFM,
+
+    DBG_PWM_INIT_REQ,
+    DBG_PWM_INIT_CFM,
+    DBG_PWM_DEINIT_REQ,
+    DBG_PWM_DEINIT_CFM,
+
+>>>>>>> tyz80000/main
     /// Max number of Debug messages
     DBG_MAX,
 };
@@ -2764,7 +3052,11 @@ struct dbg_rftest_cmd_req
 
 struct dbg_rftest_cmd_cfm
 {
+<<<<<<< HEAD
     u32_l rftest_result[16];
+=======
+    u32_l rftest_result[18];
+>>>>>>> tyz80000/main
 };
 
 struct dbg_gpio_write_req {
@@ -2842,9 +3134,15 @@ struct dbg_start_app_cfm
 enum {
     HOST_START_APP_AUTO = 1,
     HOST_START_APP_CUSTOM,
+<<<<<<< HEAD
 #ifdef CONFIG_USB_BT
     HOST_START_APP_REBOOT,
 #endif // (CONFIG_USB_BT)
+=======
+//#ifdef CONFIG_USB_BT
+    HOST_START_APP_REBOOT,
+//#endif // (CONFIG_USB_BT)
+>>>>>>> tyz80000/main
 	HOST_START_APP_FNCALL = 4,
 	HOST_START_APP_DUMMY  = 5,
 };

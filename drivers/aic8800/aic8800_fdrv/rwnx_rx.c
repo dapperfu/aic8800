@@ -113,8 +113,18 @@ struct rwnx_vif *rwnx_rx_get_vif(struct rwnx_hw *rwnx_hw, int vif_idx)
 
     if (vif_idx < NX_VIRT_DEV_MAX) {
         rwnx_vif = rwnx_hw->vif_table[vif_idx];
+<<<<<<< HEAD
         if (!rwnx_vif || !rwnx_vif->up)
             return NULL;
+=======
+        if(!rwnx_vif){
+            AICWFDBG(LOGERROR, "%s rwnx_hw->vif_table[%d] NULL\r\n", __func__, vif_idx);
+            return NULL;
+        }else if(!rwnx_vif->up){
+            AICWFDBG(LOGERROR, "%s rwnx_hw->vif_table[%d] is down\r\n", __func__, vif_idx);
+            return NULL;
+        }
+>>>>>>> tyz80000/main
     }
 
     return rwnx_vif;
@@ -409,8 +419,21 @@ static void rwnx_rx_data_skb_forward(struct rwnx_hw *rwnx_hw, struct rwnx_vif *r
 	rx_skb->protocol = eth_type_trans(rx_skb, rwnx_vif->ndev);
 	memset(rx_skb->cb, 0, sizeof(rx_skb->cb));
 	REG_SW_SET_PROFILING(rwnx_hw, SW_PROF_IEEE80211RX);
+<<<<<<< HEAD
 	#ifdef CONFIG_RX_NETIF_RECV_SKB //modify by aic
 	netif_receive_skb(rx_skb);
+=======
+
+
+#ifdef CONFIG_FILTER_TCP_ACK
+	filter_rx_tcp_ack(rwnx_hw, rx_skb->data, cpu_to_le16(rx_skb->len));
+#endif
+
+	#ifdef CONFIG_RX_NETIF_RECV_SKB //modify by aic
+	local_bh_disable();
+	netif_receive_skb(rx_skb);
+	local_bh_enable();
+>>>>>>> tyz80000/main
 	#else
 	if (in_interrupt()) {
 		netif_rx(rx_skb);
@@ -419,12 +442,17 @@ static void rwnx_rx_data_skb_forward(struct rwnx_hw *rwnx_hw, struct rwnx_vif *r
 	* If the receive is not processed inside an ISR, the softirqd must be woken explicitly to service the NET_RX_SOFTIRQ.
 	* * In 2.6 kernels, this is handledby netif_rx_ni(), but in earlier kernels, we need to do it manually.
 	*/
+<<<<<<< HEAD
 	#if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 0) 
 	#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 18, 0) 
 		netif_rx_ni(rx_skb);
     #else
 		netif_rx(rx_skb);
     #endif
+=======
+	#if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 0)
+		netif_rx_ni(rx_skb);
+>>>>>>> tyz80000/main
 	#else
 		ulong flags;
 		netif_rx(rx_skb);
@@ -460,7 +488,11 @@ static bool rwnx_rx_data_skb(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif,
                                  RWNX_VIF_TYPE(rwnx_vif), 0, NULL, NULL, false);
 #else
         ieee80211_amsdu_to_8023s(skb, &list, rwnx_vif->ndev->dev_addr,
+<<<<<<< HEAD
                                  RWNX_VIF_TYPE(rwnx_vif), 0, NULL, NULL, false);
+=======
+                                 RWNX_VIF_TYPE(rwnx_vif), 0, NULL, NULL);
+>>>>>>> tyz80000/main
 #endif
 
         count = skb_queue_len(&list);
@@ -591,8 +623,21 @@ static bool rwnx_rx_data_skb(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif,
 #endif
             memset(rx_skb->cb, 0, sizeof(rx_skb->cb));
             REG_SW_SET_PROFILING(rwnx_hw, SW_PROF_IEEE80211RX);
+<<<<<<< HEAD
             #ifdef CONFIG_RX_NETIF_RECV_SKB //modify by aic
             netif_receive_skb(rx_skb);
+=======
+
+
+#ifdef CONFIG_FILTER_TCP_ACK
+            filter_rx_tcp_ack(rwnx_hw, rx_skb->data, cpu_to_le16(rx_skb->len));
+#endif
+
+            #ifdef CONFIG_RX_NETIF_RECV_SKB //modify by aic
+            local_bh_disable();
+            netif_receive_skb(rx_skb);
+            local_bh_enable();
+>>>>>>> tyz80000/main
             #else
             if (in_interrupt()) {
                 netif_rx(rx_skb);
@@ -602,12 +647,17 @@ static bool rwnx_rx_data_skb(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif,
             * * In 2.6 kernels, this is handledby netif_rx_ni(), but in earlier kernels, we need to do it manually.
             */
             #if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 0)
+<<<<<<< HEAD
             #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 18, 0)
                 netif_rx_ni(rx_skb);
             #else
                 netif_rx(rx_skb);
             #endif
             #else
+=======
+                netif_rx_ni(rx_skb);
+            #else
+>>>>>>> tyz80000/main
                 ulong flags;
                 netif_rx(rx_skb);
                 local_irq_save(flags);
@@ -1240,7 +1290,17 @@ static int rwnx_rx_monitor(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif,
     skb->pkt_type = PACKET_OTHERHOST;
     skb->protocol = htons(ETH_P_802_2);
 
+<<<<<<< HEAD
     netif_receive_skb(skb);
+=======
+#ifdef CONFIG_FILTER_TCP_ACK
+    filter_rx_tcp_ack(rwnx_hw, skb->data, cpu_to_le16(skb->len));
+#endif
+
+    local_bh_disable();
+    netif_receive_skb(skb);
+    local_bh_enable();
+>>>>>>> tyz80000/main
 
     return 0;
 }
@@ -1257,6 +1317,10 @@ void arpoffload_proc(struct sk_buff *skb, struct rwnx_vif *rwnx_vif)
             udph = (struct udphdr *)((u8 *)iphead + (iphead->ihl << 2));
             if((udph->source == __constant_htons(SERVER_PORT))
                 && (udph->dest == __constant_htons(CLIENT_PORT))) { // DHCP offset/ack
+<<<<<<< HEAD
+=======
+                AICWFDBG(LOGDEBUG, "dhcp: offer / ack\n");
+>>>>>>> tyz80000/main
                 dhcph =	(struct DHCPInfo *)((u8 *)udph + sizeof(struct udphdr));
                 if(dhcph->cookie == htonl(DHCP_MAGIC) && dhcph->op == 2 &&
                     !memcmp(dhcph->chaddr, rwnx_vif->ndev->dev_addr, 6)) { // match magic word
@@ -1266,11 +1330,23 @@ void arpoffload_proc(struct sk_buff *skb, struct rwnx_vif *rwnx_vif)
                     while (option[offset]!= DHCP_OPTION_END && offset<length) {
                         if (option[offset] == DHCP_OPTION_MESSAGE_TYPE) {
                             if (option[offset+2] == DHCP_ACK) {
+<<<<<<< HEAD
                                 dhcped = 1;
                                 if(rwnx_vif->sta.group_cipher_type == WLAN_CIPHER_SUITE_CCMP)
                                     rwnx_send_arpoffload_en_req(rwnx_vif->rwnx_hw, rwnx_vif, dhcph->yiaddr, 1);
                                 else
                                     rwnx_send_arpoffload_en_req(rwnx_vif->rwnx_hw, rwnx_vif, dhcph->yiaddr, 0);
+=======
+                                AICWFDBG(LOGDEBUG, "dhcp:   ack\n");
+                                dhcped = 1;
+				if (rwnx_vif->sta.paired_cipher_type == WLAN_CIPHER_SUITE_CCMP || \
+					rwnx_vif->sta.paired_cipher_type == WLAN_CIPHER_SUITE_AES_CMAC || \
+					((rwnx_vif->sta.group_cipher_type == 0xff) && \
+					 (rwnx_vif->sta.paired_cipher_type == 0xff)))
+					rwnx_send_arpoffload_en_req(rwnx_vif->rwnx_hw, rwnx_vif, dhcph->yiaddr, 1);
+                                else
+					rwnx_send_arpoffload_en_req(rwnx_vif->rwnx_hw, rwnx_vif, dhcph->yiaddr, 0);
+>>>>>>> tyz80000/main
                              }
                         }
                         offset += 2 + option[offset+1];
@@ -1477,6 +1553,12 @@ int reord_single_frame_ind(struct aicwf_rx_priv *rx_priv, struct recv_msdu *prfr
     skb->data = prframe->rx_data;
     skb_set_tail_pointer(skb, prframe->len);
     skb->len = prframe->len;
+<<<<<<< HEAD
+=======
+
+    rwnx_vif->net_stats.rx_packets++;
+    rwnx_vif->net_stats.rx_bytes += skb->len;
+>>>>>>> tyz80000/main
     //printk("netif sn=%d, len=%d\n", precv_frame->attrib.seq_num, skb->len);
 
 #ifdef CONFIG_BR_SUPPORT
@@ -1525,8 +1607,19 @@ int reord_single_frame_ind(struct aicwf_rx_priv *rx_priv, struct recv_msdu *prfr
 #endif
     memset(skb->cb, 0, sizeof(skb->cb));
 
+<<<<<<< HEAD
 #ifdef CONFIG_RX_NETIF_RECV_SKB//AIDEN test
 	netif_receive_skb(skb);
+=======
+#ifdef CONFIG_FILTER_TCP_ACK
+     filter_rx_tcp_ack(rwnx_vif->rwnx_hw, skb->data, cpu_to_le16(skb->len));
+#endif
+
+#ifdef CONFIG_RX_NETIF_RECV_SKB//AIDEN test
+    local_bh_disable();
+	netif_receive_skb(skb);
+    local_bh_enable();
+>>>>>>> tyz80000/main
 #else
     if (in_interrupt()) {
         netif_rx(skb);
@@ -1536,12 +1629,17 @@ int reord_single_frame_ind(struct aicwf_rx_priv *rx_priv, struct recv_msdu *prfr
     * * In 2.6 kernels, this is handledby netif_rx_ni(), but in earlier kernels, we need to do it manually.
     */
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 0)
+<<<<<<< HEAD
 #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 18, 0)
     netif_rx_ni(skb);
 #else
     netif_rx(skb);
 #endif
 #else
+=======
+    netif_rx_ni(skb);
+#else
+>>>>>>> tyz80000/main
     ulong flags;
     netif_rx(skb);
     local_irq_save(flags);
@@ -1550,8 +1648,11 @@ int reord_single_frame_ind(struct aicwf_rx_priv *rx_priv, struct recv_msdu *prfr
 #endif
     }
 #endif//CONFIG_RX_NETIF_RECV_SKB
+<<<<<<< HEAD
     rwnx_vif->net_stats.rx_packets++;
     rwnx_vif->net_stats.rx_bytes += skb->len;
+=======
+>>>>>>> tyz80000/main
     prframe->pkt = NULL;
     reord_rxframe_free(&rx_priv->freeq_lock, rxframes_freequeue, &prframe->rxframe_list);
 
@@ -1768,12 +1869,22 @@ int reord_process_unit(struct aicwf_rx_priv *rx_priv, struct sk_buff *skb, u16 s
 
     spin_lock_bh(&preorder_ctrl->reord_list_lock);
     if (reord_need_check(preorder_ctrl, pframe->seq_num)) {
+<<<<<<< HEAD
 		if(pframe->rx_data[42] == 0x80){//this is rtp package
 			if(pframe->seq_num == preorder_ctrl->ind_sn){
 				printk("%s pframe->seq_num1:%d \r\n", __func__, pframe->seq_num);
 	        	reord_single_frame_ind(rx_priv, pframe);//not need to reorder
 			}else{
 				printk("%s free pframe->seq_num:%d \r\n", __func__, pframe->seq_num);
+=======
+#if 1
+		if(pframe->rx_data[42] == 0x80){//this is rtp package
+			if(pframe->seq_num == preorder_ctrl->ind_sn){
+				//printk("%s pframe->seq_num1:%d \r\n", __func__, pframe->seq_num);
+	        	reord_single_frame_ind(rx_priv, pframe);//not need to reorder
+			}else{
+				//printk("%s free pframe->seq_num:%d \r\n", __func__, pframe->seq_num);
+>>>>>>> tyz80000/main
 			    if (pframe->pkt){
 			        dev_kfree_skb(pframe->pkt);
 			        pframe->pkt = NULL;
@@ -1784,6 +1895,12 @@ int reord_process_unit(struct aicwf_rx_priv *rx_priv, struct sk_buff *skb, u16 s
 			//printk("%s pframe->seq_num2:%d \r\n", __func__, pframe->seq_num);
 			reord_single_frame_ind(rx_priv, pframe);//not need to reorder
 		}
+<<<<<<< HEAD
+=======
+#else
+        reord_single_frame_ind(rx_priv, pframe);//not need to reor
+#endif
+>>>>>>> tyz80000/main
 
         spin_unlock_bh(&preorder_ctrl->reord_list_lock);
 		return 0;
@@ -2091,6 +2208,13 @@ check_len_update:
                     pull_len += 4;//wep_header
                     memcpy(ether_type, &skb->data[hdr_len + 6 + 4], 2);
                     break;
+<<<<<<< HEAD
+=======
+		case RWNX_RX_HD_DECR_WAPI:
+                    pull_len += 18;//wapi_header
+                    memcpy(ether_type, &skb->data[hdr_len + 6 + 18], 2);
+                    break;
+>>>>>>> tyz80000/main
 
                 default:
                     memcpy(ether_type, &skb->data[hdr_len + 6], 2);

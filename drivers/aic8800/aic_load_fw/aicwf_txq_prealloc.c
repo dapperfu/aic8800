@@ -8,7 +8,11 @@ struct prealloc_txq{
 };
 
 struct prealloc_txq prealloc_txq;
+<<<<<<< HEAD
 #define MAX_TXQ_SIZE 30 * 1024
+=======
+#define MAX_TXQ_SIZE 100 * 1024
+>>>>>>> tyz80000/main
 
 void *aicwf_prealloc_txq_alloc(size_t size)
 {
